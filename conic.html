@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital clock Program</title>
+    <link rel="stylesheet" href="style.css">
+    <style type="text/css">
+    body{
+      width: 100%;
+      height: 100vh;
+      background: #222222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+      .box{
+        width: 200px;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+        /* background: blue; */
+        /* background: conic-gradient(transparent 0deg, blue 0.1deg 6deg, transparent 7deg); */
+        /* transform: rotate(5deg); */
+        animation: roll 1s linear infinite;
+      }
+    </style>
+</head>
+<body>
+  <div class="box"></div>
+  <script>
+    let box = document.querySelector('.box');
+    let num = 0;
+    setInterval(() => {
+      num+=6.1;
+      box.style.background = `conic-gradient(transparent 0deg, blue 0.1deg ${num}deg, transparent ${num+1}deg)`;
+      if(num >= 366){
+        let ani = setInterval(() => {
+          num-=3.66;
+          box.style.background = `conic-gradient(transparent 0deg, blue 0.1deg ${num}deg, transparent ${num+1}deg)`;
+          if(num <= 0){
+            clearInterval(ani);
+            num = 0;
+            box.style.background = `conic-gradient(transparent 0deg, blue 0.1deg ${num}deg, transparent ${num+1}deg)`;
+          }
+        }, 10)
+      }
+      
+      
+    }, 1000)
+  </script>
+</body>
+</html>
+  
